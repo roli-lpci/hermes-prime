@@ -62,6 +62,28 @@ Set `HERMES_PRIME_FRAGMENT_ROOT=/path/to/your/project` only when you want it
 to read a trusted custom `CLAUDE-fragment.md` instead (see
 [Configuration](#configuration)).
 
+## Manual stdio configuration
+
+For a client that accepts an `mcpServers` JSON configuration, add this entry
+using the client's documented configuration file or UI:
+
+```json
+{
+  "mcpServers": {
+    "hermes-prime": {
+      "command": "uvx",
+      "args": ["--from", "hermes-prime-mcp==0.2.1a2", "hermes-prime-mcp"]
+    }
+  }
+}
+```
+
+Merge the entry into an existing `mcpServers` object if you already have one.
+The client must be able to find `uvx` on its PATH. The first launch needs
+access to PyPI; the server then reads its bundled card locally. Clients may use
+a different configuration format or require a restart; follow their own
+instructions.
+
 ## Register in Codex
 
 Register the packaged read-only stdio server:
