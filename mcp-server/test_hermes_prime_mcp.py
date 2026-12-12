@@ -106,18 +106,24 @@ def test_get_conventions_default():
     assert "session-init" in text  # sanity check on fragment content
 
 
-def test_missing_custom_fragment_is_a_tool_error(tmp_path):
+def test_unreadable_custom_fragment_is_a_tool_error(tmp_path):
     env = os.environ.copy()
     env["HERMES_PRIME_FRAGMENT_ROOT"] = str(tmp_path)
     request = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
                "params": {"name": "get_conventions", "arguments": {}}}
-    proc = subprocess.run(
-        [sys.executable, str(SERVER)], input=json.dumps(request) + "\n",
-        capture_output=True, text=True, timeout=10, env=env, check=True,
-    )
-    result = json.loads(proc.stdout)["result"]
-    assert result["isError"] is True
-    assert "CLAUDE-fragment.md" in result["content"][0]["text"]
+    for invalid_utf8 in (False, True):
+        if invalid_utf8:
+            (tmp_path / "CLAUDE-fragment.md").write_bytes(b"\xff")
+        proc = subprocess.run(
+            [sys.executable, str(SERVER)], input=json.dumps(request) + "\n",
+            capture_output=True, text=True, timeout=10, env=env, check=True,
+        )
+        result = json.loads(proc.stdout)["result"]
+        assert result["isError"] is True
+        message = result["content"][0]["text"]
+        assert "readable" in message and "UTF-8" in message
+        assert str(tmp_path) not in proc.stdout
+        assert str(tmp_path.parent) not in proc.stdout
 
 
 def test_packaged_fragments_match_source_contract():

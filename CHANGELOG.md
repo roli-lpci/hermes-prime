@@ -22,8 +22,7 @@ requires separate owner authorization and public readback.
   tests cover both behaviors.
 - Packaged MCP installs ship the default and scoped convention cards. The
   package check verifies a clean-wheel server can return the default card;
-  source and bundled cards are tested to stay byte-identical (13 MCP tests
-  total).
+  source and bundled cards are tested to stay byte-identical.
 - README and `mcp-server/README.md` record the registration command as
   verified against Claude Code 2.1.268 (`claude mcp list` reports Connected).
 
@@ -35,7 +34,7 @@ requires separate owner authorization and public readback.
 - `SPEC.md`, `PLAN-V2.md`, and `MCP-SCOPE-INVESTIGATION.md` carry a
   historical header naming what shipped and what did not; bodies unchanged.
 - `CONTRIBUTING.md` and `INTENT.md` describe both surfaces: 11 Bash
-  assertions, 13 MCP tests, the 8000-character fragment budget, and
+  assertions, the MCP tests, the 8000-character fragment budget, and
   stdlib-only Python for the MCP server. `llms.txt` About block aligned with
   the README positioning.
 - `--uninject` now byte-restores an unedited injected suffix, including
@@ -50,6 +49,7 @@ requires separate owner authorization and public readback.
 
 ### Fixed
 
+- MCP fragment read and decoding failures return an actionable tool error without exposing local paths or exception text.
 - Distribution status is stated separately from repository release status.
   `mcp-server/README.md` had gated its PyPI install instructions behind "once
   published" while `hermes-prime-mcp` `0.2.1a2` was already on PyPI and the
@@ -78,7 +78,7 @@ requires separate owner authorization and public readback.
 ### Verified locally
 
 - Bash mechanism suite: 11/11.
-- MCP suite: 13/13.
+- MCP suite: 14/14.
 - E2/E3: pass with identical E3 raw hashes.
 
 ## [0.2.0] — 2026-04-26

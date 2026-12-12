@@ -196,9 +196,17 @@ def main() -> None:
                 send_result(request_id, {
                     "content": [{"type": "text", "text": text}],
                 })
-            except Exception as e:
+            except (OSError, UnicodeError):
                 send_result(request_id, {
-                    "content": [{"type": "text", "text": f"Error: {e}"}],
+                    "content": [{"type": "text", "text": (
+                        "Unable to read the convention card. Check that the "
+                        "configured fragment exists, is readable, and is UTF-8."
+                    )}],
+                    "isError": True,
+                })
+            except Exception:
+                send_result(request_id, {
+                    "content": [{"type": "text", "text": "Tool failed; check the request arguments."}],
                     "isError": True,
                 })
 

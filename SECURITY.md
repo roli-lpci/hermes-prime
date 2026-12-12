@@ -74,8 +74,8 @@ Known boundaries and failure modes:
   process, and the server does not impose a message-size limit. Treat the MCP
   host as trusted and restart the process after malformed input.
 - **MCP path and error disclosure:** an override root can expose a different
-  local fragment to the host. Missing-file and defensive error responses can
-  include local path or exception text in host-visible output.
+  local fragment to the host. Fragment read and decoding failures return a
+  generic tool error without the local path or exception text.
 - **Scope fallback:** an unknown or rejected `scope_class` returns the default
   fragment rather than failing closed. Callers requiring an exact scoped
   fragment must verify the returned content themselves.
