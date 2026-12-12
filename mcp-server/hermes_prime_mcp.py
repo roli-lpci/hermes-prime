@@ -62,12 +62,8 @@ SERVER_INSTRUCTIONS = (
 
 
 def _read_fragment(path: Path) -> str:
-    try:
-        return path.read_text(encoding="utf-8")
-    except FileNotFoundError:
-        return f"Error: fragment not found at {path}"
-    except Exception as e:  # pragma: no cover - defensive
-        return f"Error: {e}"
+    # Let the tool-call handler report filesystem failures with isError=true.
+    return path.read_text(encoding="utf-8")
 
 
 # ── Tool handlers ────────────────────────────────────────────────────────────

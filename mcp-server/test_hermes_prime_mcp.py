@@ -6,6 +6,7 @@ Spawns the server as a subprocess, speaks JSON-RPC over stdin/stdout.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from importlib import resources
@@ -103,6 +104,20 @@ def test_get_conventions_default():
     expected = DEFAULT_FRAGMENT.read_text(encoding="utf-8")
     assert text == expected
     assert "session-init" in text  # sanity check on fragment content
+
+
+def test_missing_custom_fragment_is_a_tool_error(tmp_path):
+    env = os.environ.copy()
+    env["HERMES_PRIME_FRAGMENT_ROOT"] = str(tmp_path)
+    request = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+               "params": {"name": "get_conventions", "arguments": {}}}
+    proc = subprocess.run(
+        [sys.executable, str(SERVER)], input=json.dumps(request) + "\n",
+        capture_output=True, text=True, timeout=10, env=env, check=True,
+    )
+    result = json.loads(proc.stdout)["result"]
+    assert result["isError"] is True
+    assert "CLAUDE-fragment.md" in result["content"][0]["text"]
 
 
 def test_packaged_fragments_match_source_contract():
