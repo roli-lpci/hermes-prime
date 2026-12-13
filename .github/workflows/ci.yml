@@ -97,6 +97,14 @@ jobs:
               capture_output=True, text=True, timeout=30, check=True,
           )
           replies = {reply["id"]: reply for reply in map(json.loads, run.stdout.splitlines())}
+          installed = subprocess.check_output(
+              ["/tmp/hp-ci-venv/bin/python", "-c",
+               "import importlib.metadata as m; print(m.version('hermes-prime-mcp'))"],
+              text=True,
+          ).strip()
+          reported = replies[1]["result"]["serverInfo"]["version"]
+          if reported != installed.replace("a", "-alpha."):
+              raise SystemExit(f"handshake reports {reported}, installed package is {installed}")
           names = [tool["name"] for tool in replies[2]["result"]["tools"]]
           if names != ["get_conventions", "list_scopes"]:
               raise SystemExit(f"unexpected tools: {names}")

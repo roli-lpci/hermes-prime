@@ -40,7 +40,7 @@ if [[ -e .hermes-seal.yaml ]]; then
 fi
 
 for file in README.md SECURITY.md CITATION.cff CHANGELOG.md llms.txt \
-    bin/hermes-session-init mcp-server/hermes_prime_mcp.py INTENT.md; do
+    bin/hermes-session-init INTENT.md; do
     if ! grep -qF "$SOURCE_VERSION" "$file"; then
         echo "FAIL: $file does not identify source version $SOURCE_VERSION" >&2
         fail=1

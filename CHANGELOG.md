@@ -49,6 +49,11 @@ requires separate owner authorization and public readback.
 
 ### Fixed
 
+- MCP `initialize` now takes `serverInfo.version` from the running copy's own
+  package version (`pyproject.toml` in a checkout, installed metadata
+  otherwise) instead of a hardcoded string, so package `0.2.1a2` reports
+  `0.2.1-alpha.2`. CI checks this against the built wheel. The `0.2.1a2` wheel
+  already on PyPI is unchanged and still reports `0.2.1-alpha.1`.
 - MCP fragment read and decoding failures return an actionable tool error without exposing local paths or exception text.
 - Distribution status is stated separately from repository release status.
   `mcp-server/README.md` had gated its PyPI install instructions behind "once
