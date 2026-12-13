@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 from importlib import resources
@@ -124,6 +125,31 @@ def test_unreadable_custom_fragment_is_a_tool_error(tmp_path):
         assert "readable" in message and "UTF-8" in message
         assert str(tmp_path) not in proc.stdout
         assert str(tmp_path.parent) not in proc.stdout
+
+
+def test_broken_version_sources_never_stop_the_server(tmp_path):
+    """Unreadable pyproject.toml and versionless metadata are skipped."""
+    module_dir = tmp_path / "mcp-server"
+    shutil.copytree(PACKAGED_ASSETS, module_dir / "hermes_prime_assets")
+    shutil.copy(SERVER, module_dir)
+    (tmp_path / "pyproject.toml").write_bytes(b"\xff")
+    (module_dir / "hermes_prime_mcp-0.0.1.dist-info").mkdir()
+
+    def reported_version() -> str:
+        proc = subprocess.run(
+            [sys.executable, str(module_dir / SERVER.name)],
+            input='{"jsonrpc": "2.0", "id": 1, "method": "initialize"}\n',
+            capture_output=True, text=True, timeout=10, check=True,
+        )
+        return json.loads(proc.stdout)["result"]["serverInfo"]["version"]
+
+    assert reported_version() == "unknown"
+    valid = module_dir / "hermes_prime_mcp-9.0.0a1.dist-info"
+    valid.mkdir()
+    (valid / "METADATA").write_text(
+        "Name: hermes-prime-mcp\nVersion: 9.0.0a1\n", encoding="utf-8"
+    )
+    assert reported_version() == "9.0.0-alpha.1"
 
 
 def test_packaged_fragments_match_source_contract():

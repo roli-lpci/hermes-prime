@@ -176,7 +176,7 @@ Scoped fragments are bundled at
 python3 -m pytest mcp-server/test_hermes_prime_mcp.py -v
 ```
 
-14 tests, stdlib-only (subprocess + json), no `mcp` SDK dependency.
+15 tests, stdlib-only (subprocess + json), no `mcp` SDK dependency.
 
 ## Packaging status
 

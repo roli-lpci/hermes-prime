@@ -42,7 +42,7 @@ requires separate owner authorization and public readback.
   solely by injection.
 - Hosted CI now includes the MCP suite alongside ShellCheck, the
   11-assertion Bash suite, and E2/E3 mechanism checks.
-- README, Security, Citation, MCP handshake, Bash help, and machine-facing
+- README, Security, Citation, Bash help, and machine-facing
   documentation identify source version `0.2.1-alpha.1` and its unreleased state.
 - E3 now requires identical raw pre/post hashes instead of accepting a
   whitespace-normalized match.
@@ -83,7 +83,7 @@ requires separate owner authorization and public readback.
 ### Verified locally
 
 - Bash mechanism suite: 11/11.
-- MCP suite: 14/14.
+- MCP suite: 15/15.
 - E2/E3: pass with identical E3 raw hashes.
 
 ## [0.2.0] — 2026-04-26

@@ -48,13 +48,16 @@ def _server_version() -> str:
 
     A checkout declares it in pyproject.toml; an installed copy declares it in
     the metadata beside this module. Neither lookup can pick up a different
-    hermes-prime-mcp installed elsewhere in the interpreter.
+    hermes-prime-mcp installed elsewhere in the interpreter. The field is
+    informational, so an unreadable source is skipped, never fatal.
     """
-    version = "unknown"
+    version = None
     here = Path(__file__).resolve().parent
-    pyproject = here.parent / "pyproject.toml"
-    text = pyproject.read_text(encoding="utf-8") \
-        if here.name == "mcp-server" and pyproject.is_file() else ""
+    try:
+        text = (here.parent / "pyproject.toml").read_text(encoding="utf-8") \
+            if here.name == "mcp-server" else ""
+    except (OSError, UnicodeError):
+        text = ""
     if re.search(r'^name = "hermes-prime-mcp"$', text, re.M):
         declared = re.search(r'^version = "([^"]+)"$', text, re.M)
         if declared:
@@ -63,9 +66,13 @@ def _server_version() -> str:
         for dist in metadata.distributions(
             name="hermes-prime-mcp", path=[os.path.dirname(os.path.abspath(__file__))]
         ):
-            version = dist.version
-            break
-    return re.sub(r"^(\d+\.\d+\.\d+)a(\d+)$", r"\1-alpha.\2", version)
+            try:
+                version = dist.version
+            except Exception:  # the error type for broken metadata varies by Python
+                continue
+            if version:
+                break
+    return re.sub(r"^(\d+\.\d+\.\d+)a(\d+)$", r"\1-alpha.\2", version or "unknown")
 
 
 SERVER_VERSION = _server_version()

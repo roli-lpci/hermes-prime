@@ -152,7 +152,7 @@ The MCP distribution is a separate surface and it *is* public: `hermes-prime-mcp
 verified 2026-09-18). `uvx --from hermes-prime-mcp hermes-prime-mcp` works today
 without a checkout. "Unreleased" above describes the repository, not the package.
 
-The mechanism suite contains 11 Bash assertions plus 14 MCP tests. E1 is one
+The mechanism suite contains 11 Bash assertions plus 15 MCP tests. E1 is one
 author-run three-question control/treatment observation; it is preliminary
 convention-recall evidence, not evidence that the tool prevents drift or
 improves downstream task performance.
