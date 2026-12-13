@@ -31,17 +31,16 @@ or run it without installing, via `uvx`:
 uvx --from hermes-prime-mcp hermes-prime-mcp
 ```
 
-Both releases so far are pre-releases (`0.2.1a1`, `0.2.1a2`), which is why
-plain `pip install hermes-prime-mcp` resolves them without `--pre`: pip falls
+Every version so far is a pre-release (`aN`), which is why
+plain `pip install hermes-prime-mcp` resolves one without `--pre`: pip falls
 back to a pre-release when no stable release satisfies the requirement, and
 there is no stable release here to prefer. Verified 2026-09-18 on pip 24.0 and
 on `uv`/`uvx`; the resulting console script answers `initialize` and
 `tools/list` over stdio. Pin `hermes-prime-mcp==0.2.1a2` if you need the
 install to stay on this exact card.
 
-Publication of the distribution is not a repository release. There is still no
-`0.2.1-alpha.1` git tag or GitHub release object — see
-[Packaging status](#packaging-status).
+A repository release and publication of the distribution are separate actions —
+see [Packaging status](#packaging-status).
 
 Register the server from your project directory. If you used `uvx`, keep that
 launcher in the registration too; a one-off `uvx` run does not put the console
@@ -184,14 +183,13 @@ python3 -m pytest mcp-server/test_hermes_prime_mcp.py -v
   exposing the `hermes-prime-mcp` console script via `python -m build`.
 - `server.json` (repo root) is the MCP Registry manifest, matching the
   registry's `2025-12-11` `server.schema.json`.
-- Published artifacts, verified 2026-09-18:
+- Source version `0.2.1a3` is tagged `v0.2.1a3` with a GitHub pre-release. That
+  release does not by itself publish anything to PyPI or the MCP Registry.
+- Published when this source was tagged (checked 2026-12-13):
   - PyPI distribution `hermes-prime-mcp` at `0.2.1a1` and `0.2.1a2`
-    (<https://pypi.org/project/hermes-prime-mcp/>).
+    (<https://pypi.org/project/hermes-prime-mcp/> lists what is there now).
   - MCP Registry listing `io.github.hermes-labs-ai/hermes-prime` version
     `0.2.1-alpha.1`, status `active`, published 2026-09-18T01:30:20Z.
-- Not published: a `0.2.1-alpha.1` git tag and a GitHub release object. The
-  source tree remains an unreleased candidate in the repository's own sense of
-  the word; only the MCP distribution is public.
 - Registry clients compose `uvx <package>==<version>` from `server.json`, so it
   declares no `runtimeArguments` or `packageArguments`. CI replays that command
   against the built wheel.

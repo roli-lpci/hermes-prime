@@ -2,13 +2,15 @@
 
 All notable changes to `hermes-prime` will be documented in this file. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/).
 
-Historical version headings below describe source revisions. They are not
-evidence that a GitHub release object or matching public tag exists.
+Version headings for `0.2.0` and earlier describe source revisions. They are
+not evidence that a GitHub release object or matching public tag exists.
 
-## [Unreleased — 0.2.1-alpha.1 source candidate]
+## [0.2.1a3] - 2026-12-13
 
-This source state is not a public tag or release. Any push, tag, or release
-requires separate owner authorization and public readback.
+Alpha pre-release, tagged `v0.2.1a3` (`0.2.1a3` is the PEP 440 spelling of
+`0.2.1-alpha.3`). It covers source changes since `0.2.0`,
+some of which already reached PyPI in `0.2.1a1` and `0.2.1a2`. A GitHub release
+does not by itself publish to PyPI or the MCP Registry.
 
 ### Added
 
@@ -25,6 +27,8 @@ requires separate owner authorization and public readback.
   source and bundled cards are tested to stay byte-identical.
 - README and `mcp-server/README.md` record the registration command as
   verified against Claude Code 2.1.268 (`claude mcp list` reports Connected).
+- `mcp-server/README.md` documents a pinned manual stdio configuration for
+  MCP clients.
 
 ### Changed
 
@@ -43,7 +47,9 @@ requires separate owner authorization and public readback.
 - Hosted CI now includes the MCP suite alongside ShellCheck, the
   11-assertion Bash suite, and E2/E3 mechanism checks.
 - README, Security, Citation, Bash help, and machine-facing
-  documentation identify source version `0.2.1-alpha.1` and its unreleased state.
+  documentation identify source version `0.2.1a3`.
+- `scripts/check-public-truth.sh` checks that the version declarations agree
+  and rejects leftover pre-release-candidate wording.
 - E3 now requires identical raw pre/post hashes instead of accepting a
   whitespace-normalized match.
 
@@ -51,26 +57,20 @@ requires separate owner authorization and public readback.
 
 - MCP `initialize` now takes `serverInfo.version` from the running copy's own
   package version (`pyproject.toml` in a checkout, installed metadata
-  otherwise) instead of a hardcoded string, so package `0.2.1a2` reports
-  `0.2.1-alpha.2`. CI checks this against the built wheel. The `0.2.1a2` wheel
+  otherwise) instead of a hardcoded string, so package `0.2.1a3` reports
+  `0.2.1-alpha.3`. CI checks this against the built wheel. The `0.2.1a2` wheel
   already on PyPI is unchanged and still reports `0.2.1-alpha.1`.
+- `server.json` no longer passes runtime or package arguments, so the launch
+  command an MCP Registry client composes from it starts the server. CI replays
+  that command against the built wheel.
 - MCP fragment read and decoding failures return an actionable tool error without exposing local paths or exception text.
 - Distribution status is stated separately from repository release status.
   `mcp-server/README.md` had gated its PyPI install instructions behind "once
   published" while `hermes-prime-mcp` `0.2.1a2` was already on PyPI and the
   registry listing `io.github.hermes-labs-ai/hermes-prime` was already
   `active`; a reader was told to wait for an install route that worked. README
-  and `mcp-server/README.md` now record the live PyPI and Registry coordinates
-  (verified 2026-09-18) and keep the separate, still-accurate fact that no
-  `0.2.1-alpha.1` git tag or GitHub release object exists.
-
-  `AGENTS.md` still carries the old one-line framing. It is excluded from this
-  change because the file already fails the repository's own pre-push
-  `lintlang --fail-on review` gate on `origin/main` (H5 medium: ~26
-  instructions with no explicit priority ordering; H6 info: no version
-  marker), so any commit touching it cannot be pushed until those findings are
-  resolved. Resolving them edits the agent instructions themselves and is a
-  separate, owner-scoped change.
+  and `mcp-server/README.md` now record PyPI and Registry coordinates
+  separately from the repository's own release state.
 
 ### Removed
 

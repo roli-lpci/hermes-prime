@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Source candidate 0.2.1-alpha.1 is unreleased; no public release is implied."
+message: "Cite source version 0.2.1a3, the GitHub pre-release tagged v0.2.1a3."
 title: "hermes-prime: a session-priming bootstrap for Claude Code"
 abstract: "Two local surfaces deliver one versioned convention card: a marker-anchored Bash injector with byte-exact unedited rollback, and a read-only stdio MCP server."
 authors:
@@ -8,7 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0005-4896-1112"
     affiliation: "Hermes Labs"
     email: "roli@hermes-labs.ai"
-version: "0.2.1-alpha.1"
+version: "0.2.1a3"
 license: MIT
 repository-code: "https://github.com/hermes-labs-ai/hermes-prime"
 url: "https://hermes-labs.ai"

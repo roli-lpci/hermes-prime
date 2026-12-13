@@ -4,7 +4,7 @@ One-page invariants doc, in the Hermes Labs convention. Read before changing sco
 
 ## What hermes-prime is
 
-An unreleased `0.2.1-alpha.1` source candidate with two local convention-delivery
+An alpha (`0.2.1a3`) with two local convention-delivery
 surfaces: a marker-anchored Bash injector and a read-only stdio MCP server.
 
 ## Accepts
@@ -47,11 +47,11 @@ surfaces: a marker-anchored Bash injector and a read-only stdio MCP server.
 7. **Source-of-record stays in the handbook.** The repo-local fragment is a copy for portability; the handbook copy is the source-of-record (separate, private, internal).
 8. **Public effects stay separate.** A local version or green check does not authorize a tag, release, or push.
 
-## What "done" means for the 0.2.1-alpha.1 source candidate
+## What "done" means for 0.2.1a3
 
 - The Bash assertions and MCP tests pass locally and in the hosted `ci` workflow on Ubuntu and macOS.
 - E1 produces actual recall numbers (positive, partial, or null) with raw transcripts committed.
 - E2 and E3 pass.
 - E3 requires identical raw pre/post hashes.
 - Claim and private-path scans are clean at the exact reviewed commit.
-- No public release is claimed or authorized by this source state.
+- A GitHub release of this source does not by itself claim or authorize PyPI or MCP Registry publication.
