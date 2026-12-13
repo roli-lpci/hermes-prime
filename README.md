@@ -167,7 +167,7 @@ Before requesting any push or release, run the local mechanism gate:
 ./scripts/local-ci.sh
 ```
 
-It runs ShellCheck, the 11-assertion Bash suite, the 14-test MCP suite, and
+It runs ShellCheck, the 11-assertion Bash suite, the 15-test MCP suite, and
 fragment size/marker checks. The hosted workflow (`.github/workflows/ci.yml`)
 runs the same suites on macOS and Ubuntu. Exit 0 is evidence only for those named checks at the
 current tree; it is not push, release, or publication authorization.
