@@ -8,13 +8,13 @@
     "url": "https://github.com/hermes-labs-ai/hermes-prime",
     "source": "github"
   },
-  "version": "0.2.1-alpha.2",
+  "version": "0.2.1-alpha.3",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "hermes-prime-mcp",
-      "version": "0.2.1a2",
+      "version": "0.2.1a3",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

@@ -146,13 +146,11 @@ called.
 **Source version 0.2.1a3 — alpha.** It is tagged `v0.2.1a3` and published as a
 [GitHub pre-release](https://github.com/hermes-labs-ai/hermes-prime/releases/tag/v0.2.1a3).
 
-The MCP distribution is a separate surface, and a GitHub release does not by
-itself publish to it. When this source was tagged, `hermes-prime-mcp` `0.2.1a2`
-was the newest version on PyPI and the MCP Registry listing
-`io.github.hermes-labs-ai/hermes-prime` was at `0.2.1-alpha.1` (both checked
-2026-12-13); see [PyPI](https://pypi.org/project/hermes-prime-mcp/) for the
-versions available now. `uvx --from hermes-prime-mcp hermes-prime-mcp` runs the
-package without a checkout.
+The MCP distribution is a separate surface: `hermes-prime-mcp` `0.2.1a3` is on
+[PyPI](https://pypi.org/project/hermes-prime-mcp/), and
+`uvx --from hermes-prime-mcp hermes-prime-mcp` runs it without a checkout.
+`server.json` declares MCP Registry version `0.2.1-alpha.3` under
+`io.github.hermes-labs-ai/hermes-prime`; the Registry is published separately.
 
 The mechanism suite contains 11 Bash assertions plus 15 MCP tests. E1 is one
 author-run three-question control/treatment observation; it is preliminary
