@@ -192,11 +192,17 @@ python3 -m pytest mcp-server/test_hermes_prime_mcp.py -v
 - Not published: a `0.2.1-alpha.1` git tag and a GitHub release object. The
   source tree remains an unreleased candidate in the repository's own sense of
   the word; only the MCP distribution is public.
+- Registry clients compose `uvx <package>==<version>` from `server.json`, so it
+  declares no `runtimeArguments` or `packageArguments`. CI replays that command
+  against the built wheel.
+- This repository is owned by `roli-lpci`, so its Actions token cannot publish
+  the `io.github.hermes-labs-ai` name. Publish Registry revisions from the
+  `hermes-labs-ai/.github` workflow.
 - Before publishing, run `mcp-publisher validate server.json`; this verifies
   the live Registry contract without creating a listing.
 - The package version declared by `server.json` is published to PyPI before
   Registry dispatch. The Registry listing is submitted only through the
-  manually dispatched **Publish MCP Registry listing** GitHub Actions
-  workflow. It checks the selected `server.json` version and its live PyPI
+  manually dispatched **Publish Hermes Prime to the MCP Registry** workflow
+  in `hermes-labs-ai/.github`. It checks the selected `server.json` version and its live PyPI
   artifact, validates the manifest, then uses short-lived GitHub Actions
   OIDC—no stored Registry token.

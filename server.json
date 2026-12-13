@@ -8,7 +8,7 @@
     "url": "https://github.com/hermes-labs-ai/hermes-prime",
     "source": "github"
   },
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.1-alpha.2",
   "packages": [
     {
       "registryType": "pypi",
@@ -16,27 +16,13 @@
       "identifier": "hermes-prime-mcp",
       "version": "0.2.1a2",
       "runtimeHint": "uvx",
-      "runtimeArguments": [
-        {
-          "type": "named",
-          "name": "--from",
-          "value": "hermes-prime-mcp"
-        }
-      ],
-      "packageArguments": [
-        {
-          "type": "positional",
-          "value": "hermes-prime-mcp"
-        }
-      ],
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "HERMES_PRIME_FRAGMENT_ROOT",
-          "description": "Directory containing a trusted custom CLAUDE-fragment.md (default: the versioned card bundled with the installed package).",
-          "isRequired": false
+          "description": "Directory containing a trusted custom CLAUDE-fragment.md (default: the versioned card bundled with the installed package)."
         }
       ]
     }

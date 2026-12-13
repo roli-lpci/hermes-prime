@@ -61,9 +61,6 @@ jobs:
           python -m pip install build
           python -m build
 
-      - name: Validate server.json is well-formed JSON
-        run: python -m json.tool server.json > /dev/null
-
       - name: Install built wheel in a clean venv and verify console script
         run: |
           python -m venv /tmp/hp-ci-venv
@@ -75,3 +72,32 @@ jobs:
           grep -q '"serverInfo"' /tmp/hp-ci-handshake.log
           grep -q '"id": 2' /tmp/hp-ci-handshake.log
           grep -q 'session-init: BEGIN' /tmp/hp-ci-handshake.log
+
+      - name: Replay the server.json launch command against the built wheel
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+
+          # Registry clients compose: runtimeHint runtimeArguments identifier==version packageArguments.
+          package, = json.load(open("server.json"))["packages"]
+          if package.get("runtimeArguments"):
+              raise SystemExit("runtimeArguments would precede the package spec and break the uvx command")
+          command = ["/tmp/hp-ci-venv/bin/" + package["identifier"]]
+          command += [argument["value"] for argument in package.get("packageArguments", [])]
+          if command[1:]:
+              raise SystemExit(f"the server takes no arguments, manifest passes {command[1:]}")
+          requests = [
+              {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18"}},
+              {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+          ]
+          run = subprocess.run(
+              command,
+              input="".join(json.dumps(request) + "\n" for request in requests),
+              capture_output=True, text=True, timeout=30, check=True,
+          )
+          replies = {reply["id"]: reply for reply in map(json.loads, run.stdout.splitlines())}
+          names = [tool["name"] for tool in replies[2]["result"]["tools"]]
+          if names != ["get_conventions", "list_scopes"]:
+              raise SystemExit(f"unexpected tools: {names}")
+          PY
