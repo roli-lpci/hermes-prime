@@ -17,8 +17,9 @@ mcp-name: io.github.hermes-labs-ai/hermes-prime
 
 ## Install from PyPI (packaged console script)
 
-`hermes-prime-mcp` **0.2.1a2 is published on PyPI**, so the server installs as
-a standalone console script with no repo checkout required:
+`hermes-prime-mcp` is distributed on
+[PyPI](https://pypi.org/project/hermes-prime-mcp/), so the server installs as a
+standalone console script with no repo checkout required:
 
 ```bash
 pip install hermes-prime-mcp
@@ -36,8 +37,11 @@ plain `pip install hermes-prime-mcp` resolves one without `--pre`: pip falls
 back to a pre-release when no stable release satisfies the requirement, and
 there is no stable release here to prefer. Verified 2026-09-18 on pip 24.0 and
 on `uv`/`uvx`; the resulting console script answers `initialize` and
-`tools/list` over stdio. Pin `hermes-prime-mcp==0.2.1a2` if you need the
-install to stay on this exact card.
+`tools/list` over stdio.
+
+The commands on this page are unpinned. To stay on one release and its card,
+replace `hermes-prime-mcp` after `--from` (or after `pip install`) with
+`hermes-prime-mcp==VERSION`, using a version listed on PyPI.
 
 A repository release and publication of the distribution are separate actions —
 see [Packaging status](#packaging-status).
@@ -47,7 +51,7 @@ launcher in the registration too; a one-off `uvx` run does not put the console
 script on your shell's `PATH`:
 
 ```bash
-claude mcp add --scope local hermes-prime -- uvx --from hermes-prime-mcp==0.2.1a2 hermes-prime-mcp
+claude mcp add --scope local hermes-prime -- uvx --from hermes-prime-mcp hermes-prime-mcp
 ```
 
 If you used `pip install` and the console script is on `PATH`, register it directly:
@@ -71,7 +75,7 @@ using the client's documented configuration file or UI:
   "mcpServers": {
     "hermes-prime": {
       "command": "uvx",
-      "args": ["--from", "hermes-prime-mcp==0.2.1a2", "hermes-prime-mcp"]
+      "args": ["--from", "hermes-prime-mcp", "hermes-prime-mcp"]
     }
   }
 }
@@ -88,7 +92,7 @@ instructions.
 Register the packaged read-only stdio server:
 
 ```bash
-codex mcp add hermes-prime -- uvx --from hermes-prime-mcp==0.2.1a2 hermes-prime-mcp
+codex mcp add hermes-prime -- uvx --from hermes-prime-mcp hermes-prime-mcp
 codex mcp list
 ```
 
@@ -96,10 +100,10 @@ Start a new Codex session, then request `get_conventions` to read the bundled co
 
 ## Register in Gemini CLI
 
-Register the same pinned package in the current project:
+Register the same package in the current project:
 
 ```bash
-gemini mcp add --scope project hermes-prime uvx --from hermes-prime-mcp==0.2.1a2 hermes-prime-mcp
+gemini mcp add --scope project hermes-prime uvx --from hermes-prime-mcp hermes-prime-mcp
 gemini mcp list
 ```
 
@@ -135,7 +139,7 @@ From any directory, test the published package without a repository checkout:
 printf '%s\n%s\n' \
   '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
   '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_conventions","arguments":{}}}' \
-  | uvx --from hermes-prime-mcp==0.2.1a2 hermes-prime-mcp
+  | uvx --from hermes-prime-mcp hermes-prime-mcp
 ```
 
 Expect two JSON-RPC responses: the first identifies the server; the second
@@ -185,11 +189,10 @@ python3 -m pytest mcp-server/test_hermes_prime_mcp.py -v
   registry's `2025-12-11` `server.schema.json`.
 - Source version `0.2.1a3` is tagged `v0.2.1a3` with a GitHub pre-release. That
   release does not by itself publish anything to PyPI or the MCP Registry.
-- Published when this source was tagged (checked 2026-12-13):
-  - PyPI distribution `hermes-prime-mcp` at `0.2.1a1` and `0.2.1a2`
-    (<https://pypi.org/project/hermes-prime-mcp/> lists what is there now).
-  - MCP Registry listing `io.github.hermes-labs-ai/hermes-prime` version
-    `0.2.1-alpha.1`, status `active`, published 2026-09-18T01:30:20Z.
+- Published versions are listed by
+  [PyPI](https://pypi.org/project/hermes-prime-mcp/) and, for
+  `io.github.hermes-labs-ai/hermes-prime`, by the
+  [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.hermes-labs-ai/hermes-prime).
 - Registry clients compose `uvx <package>==<version>` from `server.json`, so it
   declares no `runtimeArguments` or `packageArguments`. CI replays that command
   against the built wheel.

@@ -10,7 +10,8 @@ not evidence that a GitHub release object or matching public tag exists.
 Alpha pre-release, tagged `v0.2.1a3` (`0.2.1a3` is the PEP 440 spelling of
 `0.2.1-alpha.3`). It covers source changes since `0.2.0`,
 some of which already reached PyPI in `0.2.1a1` and `0.2.1a2`. A GitHub release
-does not by itself publish to PyPI or the MCP Registry.
+does not by itself publish to PyPI or the MCP Registry. Any push, tag, or
+release requires separate owner authorization and public readback.
 
 ### Added
 
@@ -27,8 +28,9 @@ does not by itself publish to PyPI or the MCP Registry.
   source and bundled cards are tested to stay byte-identical.
 - README and `mcp-server/README.md` record the registration command as
   verified against Claude Code 2.1.268 (`claude mcp list` reports Connected).
-- `mcp-server/README.md` documents a pinned manual stdio configuration for
-  MCP clients.
+- `mcp-server/README.md` documents a manual stdio configuration for MCP
+  clients. Its install and launch commands are unpinned, with instructions for
+  pinning a release.
 
 ### Changed
 
