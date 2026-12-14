@@ -39,7 +39,7 @@ there is no stable release here to prefer. Verified 2026-09-18 on pip 24.0 and
 on `uv`/`uvx`; the resulting console script answers `initialize` and
 `tools/list` over stdio.
 
-The commands on this page are unpinned. To stay on one release and its card,
+The commands above are unpinned. To stay on one release and its card,
 replace `hermes-prime-mcp` after `--from` (or after `pip install`) with
 `hermes-prime-mcp==VERSION`, using a version listed on PyPI.
 
@@ -51,7 +51,7 @@ launcher in the registration too; a one-off `uvx` run does not put the console
 script on your shell's `PATH`:
 
 ```bash
-claude mcp add --scope local hermes-prime -- uvx --from hermes-prime-mcp hermes-prime-mcp
+claude mcp add --scope local hermes-prime -- uvx hermes-prime-mcp==0.2.1a3
 ```
 
 If you used `pip install` and the console script is on `PATH`, register it directly:
@@ -75,7 +75,7 @@ using the client's documented configuration file or UI:
   "mcpServers": {
     "hermes-prime": {
       "command": "uvx",
-      "args": ["--from", "hermes-prime-mcp", "hermes-prime-mcp"]
+      "args": ["hermes-prime-mcp==0.2.1a3"]
     }
   }
 }
@@ -86,6 +86,22 @@ The client must be able to find `uvx` on its PATH. The first launch needs
 access to PyPI; the server then reads its bundled card locally. Clients may use
 a different configuration format or require a restart; follow their own
 instructions.
+
+### Check a generated configuration
+
+- **The launcher cannot find the executable.** Keep `uvx` as the command and
+  replace the entire argument list with the single pinned argument above.
+  Some generators add `--from` and an extra package name, causing `uvx` to
+  treat the versioned package name as an executable.
+- **The tools appear but the card cannot be read.** For the bundled card,
+  remove `HERMES_PRIME_FRAGMENT_ROOT` from the server environment. A literal
+  `<HERMES_PRIME_FRAGMENT_ROOT>` placeholder overrides the bundled directory.
+  For a custom card, set it to a trusted directory containing `CLAUDE-fragment.md`.
+
+Restart the server. Call `list_scopes` and check for `default` and
+`session-init`. Then call `get_conventions` with no arguments and check for
+the card text. Listing scopes alone can succeed even when the default card
+is unreadable.
 
 ## Register in Codex
 

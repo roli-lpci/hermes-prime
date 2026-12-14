@@ -4,74 +4,61 @@
 
 **Deliver a versioned convention card to a fresh Claude Code session.**
 
-hermes-prime is developed by [Hermes Labs](https://hermes-labs.ai).
-
-Hermes Labs is an agentic infrastructure company building the reliability layer for autonomous systems.
-
 [![CI](https://github.com/hermes-labs-ai/hermes-prime/actions/workflows/ci.yml/badge.svg)](https://github.com/hermes-labs-ai/hermes-prime/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)](#status)
 
 </div>
 
-The Bash surface snapshots the card into a project's `CLAUDE.md`; the read-only MCP
-surface returns the same card over stdio. The mechanism makes conventions
-available. It does not prove that a model will follow them or prevent drift.
+Start each session with the same rules for checking assumptions and reviewing
+work. The read-only MCP server returns the [Hermes Labs convention card](CLAUDE-fragment.md)
+on request without editing your project. The [Bash installer](#install-bash-binary)
+writes a snapshot into the project’s `CLAUDE.md`. Neither path can guarantee
+that a model follows the conventions.
 
-This is a small transport, not an enforcement layer. Hermes Labs ships the
-convention card it uses itself; fork it or select another fragment with
-`HERMES_SESSION_INIT_FRAGMENT=/path/to/custom.md`.
+## Inspect the tools before installing
 
-Two surfaces share one fragment: a four-subcommand Bash tool for
-`CLAUDE.md`-based workflows and a Claude-Code-native MCP server that does not
-mutate `CLAUDE.md`. Neither surface calls a model or a network service. The Bash
-path makes no global configuration change; MCP registration uses the scope the
-user selects.
+[![Hermes Prime MCP server on Glama](https://glama.ai/mcp/servers/roli-lpci/hermes-prime/badges/score.svg)](https://glama.ai/mcp/servers/roli-lpci/hermes-prime)
 
-## Pain
-
-Conventions can fall out of visible context between sessions. A versioned card
-gives a new session one concrete artifact to read instead of requiring it to
-reconstruct those conventions from scattered notes.
-
-The discipline rules normally live in scattered handbook docs, feedback files, or session-end retros — places a fresh session never reads. `hermes-prime` packages them as a single self-contained card the orchestrator opens with.
-
-## How it's different
-
-Most "set up the agent" tools either (a) ship a giant prompt file you copy-paste,
-or (b) install a global hook that runs on every session whether you want it or
-not. `hermes-prime` is per-project, marker-anchored, and idempotent. Unedited
-injected suffixes are byte-reversible; edited blocks use the documented
-marker/backup fallback.
-
-The fragment is a snapshot, not a live reference. Re-inject to refresh. The marker (`<!-- session-init: BEGIN/END -->`) means uninject is byte-clean.
-
-## Two surfaces
-
-| Surface | Audience | Mechanism |
-|---|---|---|
-| **MCP server** (recommended for Claude Code) | Claude Code users | Native MCP tools — `get_conventions` / `list_scopes`. No `CLAUDE.md` mutation, no snapshot. See [`mcp-server/`](mcp-server/). |
-| **Bash binary** (`CLAUDE.md` fallback) | Claude Code and other workflows that explicitly read a project's `CLAUDE.md` | Inject the fragment into `CLAUDE.md` between markers. Snapshot semantics — re-inject to refresh. Other agent instruction formats are not included. |
-
-Both share the same `CLAUDE-fragment.md`. They are independent surfaces; pick whichever fits your agent.
+Browse [`list_scopes`](https://glama.ai/mcp/servers/roli-lpci/hermes-prime/tools/list_scopes)
+and [`get_conventions`](https://glama.ai/mcp/servers/roli-lpci/hermes-prime/tools/get_conventions)
+on Glama. Its tool definition score measures how clearly the tools are
+described. It does not establish that a model will use them correctly.
 
 ## MCP server (Claude Code native)
+
+From your project directory, register the pinned [alpha release](https://pypi.org/project/hermes-prime-mcp/0.2.1a3/)
+for your own Claude Code sessions in this project. You need `uvx` on your
+PATH and access to PyPI on first launch. No repository checkout is required.
+
+```bash
+claude mcp add --scope local hermes-prime -- uvx hermes-prime-mcp==0.2.1a3
+```
+
+Start a fresh session in that directory and try this request.
+
+> Call `list_scopes`, then call `get_conventions` with no arguments.
+> Show me the scope names and the first heading of the card.
+
+Expect `default` and `session-init`, followed by a heading beginning
+**Session conventions**. This checks that the server can read the bundled
+card, even if the client already reports a connection.
+
+If a generated setup fails, [check the launch arguments and optional card
+directory](mcp-server/README.md#manual-stdio-configuration).
+
+### Run from source instead
+
+From the repository root, use this alternative to the package command.
 
 ```bash
 claude mcp add --scope local hermes-prime -- python3 "$PWD/mcp-server/hermes_prime_mcp.py"
 ```
 
-Run that command from the repository root. Local scope loads the server for the
-current project. Last verified against Claude Code 2.1.268 on 2026-09-11:
-`claude mcp list` reports the server as Connected. The server's `initialize`
-response carries a short instructions string, which Claude Code shows to the
-model so a fresh session knows to call `get_conventions`. Use `--scope user` only if you intend to make the same command
-available to your own sessions across projects. Then call `get_conventions`
-from a session covered by the selected scope. Pure stdlib, no third-party
-runtime dependencies. Full registration and removal instructions, plus the
-packaged `pip install hermes-prime-mcp` console-script path and the
-`server.json` MCP Registry manifest, are documented in
-[`mcp-server/README.md`](mcp-server/README.md).
+Use `--scope user` only if you want the same server across projects.
+See the [MCP guide](mcp-server/README.md) for custom cards, other clients,
+verification and removal. The server uses the Python standard library
+and makes no model or network calls.
 
 ## Install (bash binary)
 
@@ -82,7 +69,11 @@ ln -s "$PWD/bin/hermes-session-init" /usr/local/bin/hermes-session-init
 hermes-session-init --check
 ```
 
-Or symlink into `~/bin/`. No package install — it is one bash script and one markdown fragment.
+You can also symlink into `~/bin/`. The script reads the same card as the MCP
+server. Set `HERMES_SESSION_INIT_FRAGMENT=/path/to/custom.md` for a custom
+Bash snapshot. Running `--inject` again leaves an existing marked block
+unchanged. To refresh an unedited snapshot, uninject and then inject again.
+Review any edits to the block first.
 
 ## Quickstart
 
