@@ -82,6 +82,8 @@ jobs:
 
           # Registry clients compose: runtimeHint runtimeArguments identifier==version packageArguments.
           package, = json.load(open("server.json"))["packages"]
+          if package.get("environmentVariables"):
+              raise SystemExit("registry installs must use the bundled card without placeholder overrides")
           if package.get("runtimeArguments"):
               raise SystemExit("runtimeArguments would precede the package spec and break the uvx command")
           command = ["/tmp/hp-ci-venv/bin/" + package["identifier"]]

@@ -8,7 +8,7 @@
     "url": "https://github.com/hermes-labs-ai/hermes-prime",
     "source": "github"
   },
-  "version": "0.2.1-alpha.3",
+  "version": "0.2.1-alpha.3.1",
   "packages": [
     {
       "registryType": "pypi",
@@ -18,13 +18,7 @@
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
-      },
-      "environmentVariables": [
-        {
-          "name": "HERMES_PRIME_FRAGMENT_ROOT",
-          "description": "Directory containing a trusted custom CLAUDE-fragment.md (default: the versioned card bundled with the installed package)."
-        }
-      ]
+      }
     }
   ]
 }

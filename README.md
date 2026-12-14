@@ -140,8 +140,11 @@ called.
 The MCP distribution is a separate surface: `hermes-prime-mcp` `0.2.1a3` is on
 [PyPI](https://pypi.org/project/hermes-prime-mcp/), and
 `uvx --from hermes-prime-mcp hermes-prime-mcp` runs it without a checkout.
-`server.json` declares MCP Registry version `0.2.1-alpha.3` under
-`io.github.hermes-labs-ai/hermes-prime`; the Registry is published separately.
+`server.json` declares MCP Registry revision `0.2.1-alpha.3.1` under
+`io.github.hermes-labs-ai/hermes-prime`. This metadata update keeps the same
+package and serves the bundled card by default. Set
+[`HERMES_PRIME_FRAGMENT_ROOT`](mcp-server/README.md) only when using a trusted
+custom card. Remove any placeholder for that variable from copied configurations.
 
 The mechanism suite contains 11 Bash assertions plus 15 MCP tests. E1 is one
 author-run three-question control/treatment observation; it is preliminary
